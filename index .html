@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>final webdevelopment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 600px;
+            padding: 80px 50px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-bottom: 60px;
+        }
+
+        input {
+            width: 90%;
+            height: 45px;
+            margin-bottom: 20px;
+            padding: 10px;
+            font-size: 20px;
+            border-radius: 7px;
+            border: 1px solid #aaa;
+        }
+
+        button {
+            border-radius: 7px;
+            width: 95%;
+            height: 70px;
+            background-color: #2891e8;
+            color: white;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button:hover {
+            background-color: #0077d9;
+            color: white;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            font-size: 25px;
+            text-decoration: none;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Create Account</h1>
+        <form id="signupForm">
+            <input type="text" id="username" placeholder="Username">
+            <input type="email" id="email" placeholder="Email">
+            <input type="password" id="password" placeholder="Password">
+            <button type="submit">Sign up</button>
+        </form>
+
+        <a style="color: #0077d9;" href="/User login.html">Back to Login</a>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const signupForm = document.getElementById('signupForm');
+
+            signupForm.addEventListener('submit', function (event) {
+                event.preventDefault();
+
+                const username = document.getElementById('username').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const password = document.getElementById('password').value.trim();
+
+                if (!username || !email || !password) {
+                    alert('Please fill in all fields.');
+                    return;
+                }
+
+                if (password.length < 6) {
+                    alert('Password must be at least 6 characters long.');
+                    return;
+                }
+
+                const newAccount = {
+                    username: username,
+                    email: email,
+                    password: password
+                };
+
+                localStorage.setItem('newAccount', JSON.stringify(newAccount));
+                window.location.href = '/Dashboard.html';
+            });
+        });
+    </script>
+</body>
+</html>

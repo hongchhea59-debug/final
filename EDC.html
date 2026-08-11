@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>final webdevelopment</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 600px;
+            padding: 80px 50px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-bottom: 60px;
+        }
+
+        input {
+            width: 90%;
+            height: 45px;
+            margin-bottom: 20px;
+            padding: 10px;
+            font-size: 20px;
+            border-radius: 7px;
+            border: 1px solid #aaa;
+        }
+
+        button {
+            border-radius: 7px;
+            width: 95%;
+            height: 70px;
+            background-color: #2891e8;
+            color: white;
+            border: none;
+            font-size: 28px;
+            cursor: pointer;
+            align-items: center;
+            justify-content: center;
+        }
+
+        button:hover {
+            background-color: #0077d9;
+        }
+
+        a {
+            display: block;
+            text-align: center;
+            margin-top: 25px;
+            font-size: 25px;
+        }
+
+        h3 {
+            font-weight: bold;
+            font-size: 30px;
+            margin-bottom: 20px;
+        }
+
+        .result {
+            margin-top: 20px;
+            font-size: 24px;
+            font-weight: bold;
+            color: #0077d9;
+        }
+    </style>
+
+<body>
+    <div class="container">
+        <h1>EDC calculator</h1>
+        <input type="number" id="oldKw" placeholder="Enter old kW">
+        <input type="number" id="newKw" placeholder="Enter new kW">
+        <button onclick="edc()">Calculate</button>
+        <div id="result" class="result"></div>
+    </div>
+
+    <script>
+        function edc(){
+    let oldkw=parseInt(document.getElementById("oldKw").value);
+    let newkw=parseInt(document.getElementById("newKw").value);
+    let totalkw=newkw-oldkw;
+    let totalriel=0;
+    if (totalkw>200) totalriel=totalkw*730;
+    else if (totalkw>50) totalriel=totalkw*610;
+    else if (totalkw>15) totalriel=totalkw*480;
+    else totalriel=totalkw*390;
+    document.getElementById("result").innerHTML= "Payment: "+totalriel+" R" ;
+    
+}
+    </script>
+</body>
+</html>
